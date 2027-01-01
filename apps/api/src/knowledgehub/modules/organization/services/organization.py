@@ -40,8 +40,8 @@ class OrganizationService:
     async def set_up(self, user_id):
         """This installation serves one organisation: whoever signs in first owns it."""
         if await self._repository.exists():
-            raise PermissionDenied("Tài khoản của bạn chưa được mời vào KnowledgeHub")
-        return await self._repository.insert_with_owner("KnowledgeHub", user_id)
+            raise PermissionDenied("Tài khoản của bạn chưa được mời vào Knowledge Hub")
+        return await self._repository.insert_with_owner("Knowledge Hub", user_id)
 
     async def list_members(self, org_id, user_id, pagination: Pagination) -> Page:
         await self.require_member(org_id, user_id)
@@ -61,7 +61,7 @@ class OrganizationService:
                 raise Invalid("Người này đã là thành viên")
             await self._repository.save_member(org_id, user.id, role)
             status = "added"
-        await self._mailer.send(email, "Lời mời vào KnowledgeHub", f"Đăng nhập tại {self._app_url}")
+        await self._mailer.send(email, "Lời mời vào Knowledge Hub", f"Đăng nhập tại {self._app_url}")
         await self._audit.add(org_id, actor_id, "member.invited", target_name=email)
         return status
 

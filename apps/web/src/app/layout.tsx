@@ -15,10 +15,10 @@ const bodyFont = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['40
 const displayFont = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], weight: ['700'], variable: '--font-display' });
 
 export const metadata: Metadata = {
-  title: 'KnowledgeHub',
+  title: 'Knowledge Hub',
   manifest: '/manifest.webmanifest',
-  icons: { apple: '/kh-180.png' },
-  appleWebApp: { capable: true, title: 'KnowledgeHub' },
+  icons: { icon: '/icon.svg', apple: '/kh-180.png' },
+  appleWebApp: { capable: true, title: 'Knowledge Hub' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, themeColor: '#5f42e7' };
 

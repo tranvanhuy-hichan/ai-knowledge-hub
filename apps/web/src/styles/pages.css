@@ -203,7 +203,26 @@ pre.preview { display: block; margin: 0; padding: 18px 20px; overflow: auto; fon
 /* ---------- Sign-in ---------- */
 .signin { display: flex; flex-direction: column; gap: 14px; width: min(420px, calc(100% - 24px)); margin: 10vh auto; padding: 28px; }
 .signin h1 { font-size: 24px; }
-.signin form { display: flex; flex-direction: column; gap: 14px; }
+.login-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 14px; }
+.login-screen .signin {
+  margin: 0; width: min(416px, 100%); min-width: 0; gap: 20px;
+  padding: 32px clamp(18px, 6vw, 36px) 22px;
+  box-shadow: 0 16px 48px rgb(50 34 114 / 8%), 0 2px 6px rgb(50 34 114 / 4%);
+}
+.login-screen .brand { justify-content: center; gap: 8px; }
+.login-screen h1 { text-align: center; font-size: 26px; }
+.login-screen form { display: flex; flex-direction: column; gap: 16px; }
+.login-screen form p { margin: 0; font-size: 14px; }
+.login-screen .input, .login-screen .btn.primary { height: 46px; border-radius: 12px; }
+.login-input { position: relative; color: var(--muted); }
+.login-input .input { padding-left: 42px; color: var(--ink); }
+.login-input #password { padding-right: 46px; }
+.login-input > svg { position: absolute; left: 14px; top: 14px; pointer-events: none; }
+.login-input:focus-within > svg { color: var(--violet); }
+.login-input button { position: absolute; inset: 1px 1px 1px auto; width: 44px; display: grid; place-items: center; border: 0; border-radius: 11px; background: transparent; cursor: pointer; }
+.login-input button:hover { color: var(--violet); }
+.login-screen .btn.primary { margin-top: 4px; font-size: 15px; }
+.login-screen .btn.ghost { color: var(--violet-ink); font-size: 14px; height: 40px; margin-top: -6px; }
 
 @media (max-width: 1150px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

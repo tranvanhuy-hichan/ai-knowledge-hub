@@ -21,7 +21,7 @@ export function Sidebar({ pathname, isOpen, onNavigate }: { pathname: string; is
 
   return (
     <aside className={isOpen ? 'sidebar open' : 'sidebar'}>
-      <Link className="brand-home" href="/" aria-label="KnowledgeHub – Trang chủ" onClick={onNavigate}><Brand /></Link>
+      <Link className="brand-home" href="/" aria-label="Knowledge Hub – Trang chủ" onClick={onNavigate}><Brand /></Link>
       <nav aria-label="Điều hướng chính">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>

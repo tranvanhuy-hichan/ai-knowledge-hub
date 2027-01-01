@@ -42,7 +42,7 @@ class AuthService:
         code = f"{secrets.randbelow(1_000_000):06d}"
         expires_at = utc_now() + timedelta(minutes=_CODE_MINUTES)
         await self._users.save_code(email, self._hash(code), expires_at)
-        await self._mailer.send(email, "Mã đăng nhập KnowledgeHub", f"Mã của bạn: {code}")
+        await self._mailer.send(email, "Mã đăng nhập Knowledge Hub", f"Mã của bạn: {code}")
         user = await self._users.find_by_email(email)
         # an account with a password is never opened by a code shown on screen
         if self._shows_dev_code and (user is None or user.password_hash is None):

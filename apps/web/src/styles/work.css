@@ -54,7 +54,7 @@
 .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 @media (max-width: 760px) {
-  .kanban { grid-template-columns: repeat(4, 78%); scroll-snap-type: x proximity; }
+  .kanban { grid-template-columns: repeat(4, 100%); scroll-snap-type: x mandatory; min-height: 0; }
   .column { scroll-snap-align: start; }
   .facts { grid-template-columns: auto minmax(0, 1fr); }
   .toolbar .page-tabs { overflow-x: auto; }

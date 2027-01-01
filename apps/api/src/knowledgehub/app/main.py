@@ -19,11 +19,14 @@ from knowledgehub.modules.knowledge_base.routers import knowledge_base
 from knowledgehub.modules.note.routers import note
 from knowledgehub.modules.notification.routers import notification
 from knowledgehub.modules.organization.routers import organization
+from knowledgehub.modules.reading.routers import reading
 from knowledgehub.modules.search.routers import search
 from knowledgehub.modules.task.routers import task
+from knowledgehub.modules.wiki.routers import wiki
 
 _ROUTERS = (
-    auth, organization, knowledge_base, document, search, chat, dashboard, note, task, assistant, draft, notification
+    auth, organization, knowledge_base, document, search, chat, dashboard, note, task, assistant, draft, notification,
+    wiki, reading,
 )
 
 

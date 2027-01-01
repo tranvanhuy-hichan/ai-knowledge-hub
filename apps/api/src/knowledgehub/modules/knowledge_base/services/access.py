@@ -19,10 +19,10 @@ class AccessService:
     async def require_kb(self, kb_id, user_id, needed: str = "viewer") -> KnowledgeBase:
         kb = await self._repository.get(kb_id)
         if kb is None:
-            raise NotFound("Không tìm thấy kho tri thức")
+            raise NotFound("Không tìm thấy kho tài liệu")
         role = await self._role_in(kb, user_id)
         if role is None:
-            raise NotFound("Không tìm thấy kho tri thức")
+            raise NotFound("Không tìm thấy kho tài liệu")
         if KB_ROLES.index(role) < KB_ROLES.index(needed):
             raise PermissionDenied("Bạn không có quyền làm việc này trong kho")
         kb.my_role = role

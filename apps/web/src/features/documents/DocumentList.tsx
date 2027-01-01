@@ -18,7 +18,7 @@ function isWorking(documents: DocumentItem[]): boolean {
   return documents.some((item) => item.status === 'queued' || item.status === 'processing');
 }
 
-export function DocumentList({ kbId, title, action }: { kbId?: string; title?: string; action?: React.ReactNode }) {
+export function DocumentList({ kbId, title, tabs, action }: { kbId?: string; title?: string; tabs?: React.ReactNode; action?: React.ReactNode }) {
   const org = useOrg();
   const params = useListParams();
   const keyword = params.get('keyword');
@@ -34,8 +34,9 @@ export function DocumentList({ kbId, title, action }: { kbId?: string; title?: s
 
   return (
     <>
-      <div className="toolbar">
+      <div className={kbId ? 'toolbar kb-toolbar' : 'toolbar'}>
         {title && <h1>{title}</h1>}
+        {tabs}
         <div className="page-tabs">
           {TYPES.map((item) => (
             <button key={item.label} type="button" className={type === item.value ? 'active' : undefined} onClick={() => params.setFilter('type', item.value)}>

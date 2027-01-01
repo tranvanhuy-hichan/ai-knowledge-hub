@@ -4,7 +4,7 @@ import {
   DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragStartEvent,
 } from '@dnd-kit/core';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pagination } from '@/components/ui';
 import type { Task, TaskState } from '@/lib/types';
 import { COLUMNS } from './constants';
@@ -39,6 +39,8 @@ export function Board({ columns, onOpen, onMove, onPage }: {
   onMove: (task: Task, target: TaskState) => void;
   onPage: (state: TaskState, page: number) => void;
 }) {
+  const board = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const [dragged, setDragged] = useState<Task | null>(null);
   // a small distance or a short press, so that a click still opens the card and a swipe still scrolls
   const sensors = useSensors(
@@ -62,7 +64,18 @@ export function Board({ columns, onOpen, onMove, onPage }: {
 
   return (
     <DndContext id="task-board" sensors={sensors} onDragStart={start} onDragEnd={end} onDragCancel={() => setDragged(null)}>
-      <div className="kanban">
+      <div className="board-switch" role="group" aria-label="Trạng thái công việc">
+        {COLUMNS.map(({ state, label }, index) => (
+          <button key={state} type="button" aria-pressed={active === index}
+            onClick={() => board.current?.children[index].scrollIntoView({ block: 'nearest', inline: 'start' })}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="kanban" ref={board} onScroll={({ currentTarget }) => {
+        const step = (currentTarget.scrollWidth - currentTarget.clientWidth) / (COLUMNS.length - 1);
+        if (step > 0) setActive(Math.round(currentTarget.scrollLeft / step));
+      }}>
         {COLUMNS.map((column) => <Column key={column.state} {...column} data={columns[column.state]} dragged={dragged} onOpen={onOpen} onPage={onPage} />)}
       </div>
       <DragOverlay dropAnimation={null}>{dragged && <div className="task lifted"><CardFace task={dragged} /></div>}</DragOverlay>

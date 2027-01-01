@@ -1,12 +1,13 @@
-import { ChartColumn, FileText, GitCompare, History, House, Library, NotebookPen, PenLine, Search, Sparkles, SquareKanban, Users, type LucideIcon } from 'lucide-react';
+import { BookOpen, ChartColumn, FileText, GitCompare, History, House, Library, NotebookPen, PenLine, Search, Sparkles, SquareKanban, Users, type LucideIcon } from 'lucide-react';
 
 export interface NavItem { href: string; icon: LucideIcon; label: string }
 
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   { title: 'Tri thức', items: [
     { href: '/', icon: House, label: 'Tổng quan' },
-    { href: '/knowledge-bases', icon: Library, label: 'Kho tri thức' },
+    { href: '/knowledge-bases', icon: Library, label: 'Kho tài liệu' },
     { href: '/documents', icon: FileText, label: 'Tài liệu' },
+    { href: '/wiki', icon: BookOpen, label: 'Kho tri thức' },
   ] },
   { title: 'Trợ lý AI', items: [
     { href: '/chat', icon: Sparkles, label: 'Hỏi đáp' },

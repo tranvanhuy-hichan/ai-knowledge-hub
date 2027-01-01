@@ -21,7 +21,8 @@ async def run() -> None:
             if time.monotonic() - last_purge > _PURGE_EVERY_SECONDS:
                 await container.ingestion.purge_deleted()
                 last_purge = time.monotonic()
-            busy = await container.ingestion.run_next()
+            # documents become searchable first; the wiki is made when none is waiting
+            busy = await container.ingestion.run_next() or await container.wiki_builder.run_next()
         except Exception:
             log.exception("worker step failed")
             busy = False

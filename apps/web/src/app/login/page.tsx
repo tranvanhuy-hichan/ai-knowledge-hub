@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation } from '@tanstack/react-query';
-import { Layers } from 'lucide-react';
+import { Brand } from '@/components/Brand';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { GoogleButton } from '@/features/orgs/GoogleButton';
@@ -37,7 +37,7 @@ export default function LoginPage() {
   const error = usesCode ? requestCode.error ?? verify.error : withPassword.error;
   return (
     <div className="panel signin">
-      <div className="brand"><span className="brand-mark"><Layers size={20} /></span>KnowledgeHub</div>
+      <Brand />
       <h1>Đăng nhập</h1>
       <form
         onSubmit={(event) => {

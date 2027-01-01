@@ -11,6 +11,7 @@ import { FileDrop } from './FileDrop';
 export function UploadModal({ kbId, onClose }: { kbId?: string; onClose: () => void }) {
   const org = useOrg();
   const [files, setFiles] = useState<File[]>([]);
+  const [progress, setProgress] = useState('');
   const config = useQuery({ queryKey: ['config'], queryFn: () => apiGet<{ maxUploadMb: number }>('/config') });
   const bases = useQuery({
     queryKey: ['knowledge-bases', org.id, 'all'],
@@ -29,7 +30,8 @@ export function UploadModal({ kbId, onClose }: { kbId?: string; onClose: () => v
     }
     const failures: string[] = [];
     const failed: File[] = [];
-    for (const file of files) {
+    for (const [index, file] of files.entries()) {
+      setProgress(`Đang tải ${index + 1}/${files.length}: ${file.name}`);
       const body = new FormData();
       body.set('file', file);
       try {
@@ -39,10 +41,12 @@ export function UploadModal({ kbId, onClose }: { kbId?: string; onClose: () => v
         failed.push(file);
       }
     }
+    setProgress('');
     if (failures.length > 0) {
       // keep only what did not go through, so sending again does not add the others twice
       setFiles(failed);
-      throw new Error(failures.join('. '));
+      const more = failures.length > 3 ? `. Còn ${failures.length - 3} tệp khác chưa tải được.` : '';
+      throw new Error(failures.slice(0, 3).join('. ') + more);
     }
   }
 
@@ -57,6 +61,7 @@ export function UploadModal({ kbId, onClose }: { kbId?: string; onClose: () => v
         </div>
       )}
       <FileDrop files={files} onChange={setFiles} maxMb={config.data?.maxUploadMb} />
+      {progress !== '' && <span className="muted" role="status">{progress}</span>}
     </FormModal>
   );
 }

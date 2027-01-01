@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Bell, CheckCheck, Library, SquareKanban } from 'lucide-react';
+import { Bell, BookCheck, CheckCheck, Library, SquareKanban } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Empty, Loaded, Pagination } from '@/components/ui';
 import { apiGet, apiSend } from '@/lib/api';
@@ -9,6 +9,8 @@ import { useOrg } from '@/lib/auth';
 import { formatDate, formatDay } from '@/lib/format';
 import type { Notice, Page } from '@/lib/types';
 import { useNavigation } from '@/components/shell/navigation';
+
+const NOTICE_ICONS: Record<string, typeof Bell> = { share: Library, read: BookCheck, task: SquareKanban };
 
 export function NotificationBell() {
   const org = useOrg();
@@ -58,7 +60,7 @@ export function NotificationBell() {
       const day = formatDay(notice.createdAt);
       const isNewDay = day !== lastDay;
       lastDay = day;
-      const Icon = notice.kind === 'share' ? Library : SquareKanban;
+      const Icon = NOTICE_ICONS[notice.kind] ?? SquareKanban;
       return (
         <div key={notice.id}>
           {isNewDay && <div className="notice-day">{day}</div>}

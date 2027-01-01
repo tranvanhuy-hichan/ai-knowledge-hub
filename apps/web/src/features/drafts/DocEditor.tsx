@@ -55,11 +55,13 @@ export function DocEditor({ draft }: { draft: Draft }) {
   return (
     <div className="editor-page">
       <div className="doc-bar">
-        <input className="doc-title" value={title} maxLength={200} aria-label="Tên văn bản" onChange={(e) => rename(e.target.value)} />
-        <SaveStatus state={autosave.state} />
+        <div className="draft-heading">
+          <input className="doc-title" value={title} maxLength={200} aria-label="Tên văn bản" onChange={(e) => rename(e.target.value)} />
+          <SaveStatus state={autosave.state} />
+        </div>
         {error && <span className="error">{error}</span>}
         <span className="spacer" />
-        <button type="button" className="btn sm" title="Lưu vào kho tri thức" onClick={() => setSavingToKb(true)}><FolderInput size={14} /><span>Lưu vào kho</span></button>
+        <button type="button" className="btn sm" title="Lưu vào kho tài liệu" onClick={() => setSavingToKb(true)}><FolderInput size={14} /><span>Lưu vào kho</span></button>
         <button type="button" className="btn sm" title="In hoặc lưu PDF" onClick={() => window.print()}><Printer size={14} /><span>In / PDF</span></button>
         <button type="button" className="btn sm" title="Tải tệp Word" onClick={download}><Download size={14} /><span>Word</span></button>
         <button type="button" className="btn sm soft" title="Trợ lý soạn thảo" aria-pressed={isAssistantOpen} onClick={() => setAssistantOpen(!isAssistantOpen)}><Sparkles size={14} /><span>Trợ lý AI</span></button>

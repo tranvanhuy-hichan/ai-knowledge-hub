@@ -13,7 +13,7 @@ export function TaskPanel({ title, tasks, emptyText, isPending }: { title: strin
       {isPending && <ListSkeleton rows={3} />}
       {!isPending && tasks.length === 0 && <Empty text={emptyText} />}
       {tasks.slice(0, SHOWN).map((task) => (
-        <Link key={task.id} className="row-link" href={`/tasks?task=${task.id}`}>
+        <Link key={task.id} className="row-link task-summary" href={`/tasks?task=${task.id}`}>
           <span className={`state-pill ${task.state}`}>{stateLabel(task.state)}</span>
           {task.priority !== 'normal' && <span className={`priority ${task.priority}`}>{PRIORITY_LABELS[task.priority]}</span>}
           <span className="grow truncate" title={task.name}>{task.name}</span>

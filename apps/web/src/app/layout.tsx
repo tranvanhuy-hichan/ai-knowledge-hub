@@ -8,13 +8,19 @@ import '@/styles/pages.css';
 import '@/styles/editor.css';
 import '@/styles/statistics.css';
 import '@/styles/work.css';
+import '@/styles/mobile.css';
 import { Providers } from './providers';
 
 const bodyFont = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
 const displayFont = Bricolage_Grotesque({ subsets: ['latin', 'vietnamese'], weight: ['700'], variable: '--font-display' });
 
-export const metadata: Metadata = { title: 'KnowledgeHub' };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const metadata: Metadata = {
+  title: 'KnowledgeHub',
+  manifest: '/manifest.webmanifest',
+  icons: { apple: '/kh-180.png' },
+  appleWebApp: { capable: true, title: 'KnowledgeHub' },
+};
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, themeColor: '#5f42e7' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

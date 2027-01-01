@@ -41,3 +41,22 @@ export interface Dashboard {
   recentDocuments: DocumentItem[];
   activity: Activity[];
 }
+
+export interface WikiSummary { id: string; title: string; kind: string; documentCount: number; updatedAt: string }
+export interface WikiRow extends WikiSummary { description: string }
+export interface WikiSource { documentId: string; heading: string; summary: string; excerpts: { pageNumber: number; text: string }[] }
+export interface WikiArticle { id: string; orgId: string; title: string; kind: string; sources: WikiSource[]; related: WikiSummary[] }
+
+export interface WikiGraphData { nodes: WikiSummary[]; links: { source: string; target: string; weight: number }[] }
+
+export interface ReadState {
+  canManage: boolean; isRequested: boolean; dueDate: string | null; isMine: boolean; myReadAt: string | null;
+  total: number; readCount: number;
+  recipients: { userId: string; fullName: string; readAt: string | null }[];
+  candidates: { userId: string; fullName: string }[];
+}
+
+export interface Reading {
+  documentId: string; name: string; dueDate: string | null; createdAt: string;
+  readAt: string | null; requestedBy: string; total: number; readCount: number;
+}

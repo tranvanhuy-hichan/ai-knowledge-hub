@@ -31,7 +31,7 @@ export function Hero({ name, summary }: { name: string; summary: string }) {
           }}
         >
           <Sparkles size={18} />
-          <input name="q" placeholder="Đặt câu hỏi cho trợ lý AI..." aria-label="Câu hỏi" required />
+          <input name="q" placeholder="Hỏi trợ lý AI…" aria-label="Câu hỏi" required />
           <button type="submit" className="btn sm primary"><SendHorizontal size={16} />Gửi</button>
         </form>
         <div className="chips">

@@ -46,6 +46,7 @@ class JobRepository:
                 document.status = "ready"
                 document.page_count = page_count
                 document.error_message = ""
+                document.wiki_built_at = None
             await session.execute(update(IngestionJob).where(IngestionJob.id == job_id).values(status="done"))
 
     async def fail(self, job_id, document_id, message: str, retry: bool) -> None:

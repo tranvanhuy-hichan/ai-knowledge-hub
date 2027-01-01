@@ -11,9 +11,13 @@ trên máy của đơn vị.
 ## Tính năng
 
 **Tri thức**
-- Kho tri thức có màu và quyền truy cập riêng (riêng tư, cả đơn vị, mời từng người).
+- Kho tài liệu có màu và quyền truy cập riêng (riêng tư, cả đơn vị, mời từng người).
+- Tải lên nhiều tệp hoặc cả thư mục một lần.
 - Đọc PDF, DOCX, XLSX, PPTX, TXT, MD; PDF scan được nhận chữ bằng OCR (tiếng Việt và tiếng Anh).
 - Xem file gốc, tóm tắt, hỏi riêng một tài liệu, so sánh hai tài liệu.
+- **Kho tri thức tự tạo (kiểu wiki):** AI nhận ra người, tổ chức, địa danh trong tài liệu và lập trang cho từng tên, gom các đoạn trích từ
+  mọi tài liệu nhắc tới; tên đã có trang hiện thành liên kết. Ai chỉ thấy nội dung từ tài liệu mình được đọc.
+- Sơ đồ liên kết giữa người, tổ chức, địa danh, dự án được nhắc trong cùng tài liệu.
 - Tìm theo nghĩa kết hợp tìm theo từ khóa, gõ có dấu hay không dấu đều được; kết quả được xếp hạng lại bằng reranker.
 
 **Trợ lý AI**
@@ -27,6 +31,7 @@ trên máy của đơn vị.
   trao đổi; người giao duyệt hoặc trả lại.
 - Ghi chú có định dạng, ghim, gắn màu; lưu vào kho để trợ lý tra được hoặc tạo công việc từ ghi chú.
 - Thông báo khi được giao việc, có cập nhật hoặc được chia sẻ kho.
+- Xác nhận đã đọc: yêu cầu đọc một văn bản kèm hạn, theo dõi ai đã đọc và chưa đọc, gửi nhắc; số văn bản chưa đọc hiện cạnh mục Tài liệu.
 
 **Quản trị**
 - Quản trị viên tạo tài khoản và cấp quyền từng kho (xem, biên tập, quản lý).
@@ -42,8 +47,8 @@ Chụp với dữ liệu mẫu.
 | Hỏi đáp có dẫn nguồn | Soạn thảo văn bản |
 |---|---|
 | ![Hỏi đáp](docs/images/02-hoi-dap.webp) | ![Soạn thảo](docs/images/03-soan-thao.webp) |
-| **Công việc** | **Kho tri thức** |
-| ![Công việc](docs/images/04-cong-viec.webp) | ![Kho tri thức](docs/images/05-kho-tri-thuc.webp) |
+| **Công việc** | **Kho tài liệu** |
+| ![Công việc](docs/images/04-cong-viec.webp) | ![Kho tài liệu](docs/images/05-kho-tri-thuc.webp) |
 | **Tài liệu** | **Ghi chú** |
 | ![Tài liệu](docs/images/06-tai-lieu.webp) | ![Ghi chú](docs/images/07-ghi-chu.webp) |
 
@@ -154,6 +159,7 @@ Khi API đang chạy, tài liệu API tự sinh ở http://localhost:8100/docs.
 - Câu hỏi gõ không dấu bỏ qua bước xếp hạng lại.
 - OCR có thể nhận sai chữ mờ, nghiêng, viết tay hoặc bị dấu đè; tối đa 100 trang quét mỗi tệp.
 - Trang tìm kiếm chỉ hiện 20 đoạn liên quan nhất.
+- Các trang trong kho tri thức do mô hình nhỏ nhận tên nên có thể sót; câu tóm lược do AI viết cần đối chiếu với đoạn trích.
 
 ## Giấy phép
 

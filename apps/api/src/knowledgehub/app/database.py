@@ -11,7 +11,9 @@ from knowledgehub.modules.knowledge_base.models import knowledge_base as kb_tabl
 from knowledgehub.modules.note.models import note as note_tables  # noqa: F401
 from knowledgehub.modules.notification.models import notification as notification_tables  # noqa: F401
 from knowledgehub.modules.organization.models import organization as organization_tables  # noqa: F401
+from knowledgehub.modules.reading.models import reading as reading_tables  # noqa: F401
 from knowledgehub.modules.task.models import task as task_tables  # noqa: F401
+from knowledgehub.modules.wiki.models import wiki as wiki_tables  # noqa: F401
 
 
 class Database:

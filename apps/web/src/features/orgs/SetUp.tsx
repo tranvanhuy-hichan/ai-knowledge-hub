@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
+import { Brand } from '@/components/Brand';
 import { apiSend } from '@/lib/api';
 import { useSession } from '@/lib/auth';
 
@@ -25,7 +26,7 @@ export function SetUp() {
 
   return (
     <div className="panel signin">
-      <h1>KnowledgeHub</h1>
+      <h1><Brand /></h1>
       {setUp.isError ? <p className="error">{setUp.error.message}</p> : <p className="muted">Đang chuẩn bị...</p>}
       <button type="button" className="btn" onClick={signOut}>Đăng xuất</button>
     </div>

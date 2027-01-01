@@ -15,7 +15,7 @@ export function exportCsv(data: Statistics): void {
     rows.push([point.date, point.documents, point.questions]);
   }
   const groups: [string, Tally[]][] = [
-    ['Kho tri thức', data.byKnowledgeBase], ['Loại tệp', data.byType],
+    ['Kho tài liệu', data.byKnowledgeBase], ['Loại tệp', data.byType],
     ['Người tải lên', data.byUploader], ['Tài liệu được trích dẫn', data.topCited],
   ];
   for (const [title, items] of groups) {

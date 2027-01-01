@@ -25,7 +25,7 @@ export function PermissionsModal({ member, onClose }: { member: Member; onClose:
       <Loaded query={query}>
         {(grants) => (
           <div className="grant-list">
-            {grants.length === 0 && <Empty text="Chưa có kho tri thức nào" />}
+            {grants.length === 0 && <Empty text="Chưa có kho tài liệu nào" />}
             {grants.map((grant) => (
               <label key={grant.kbId} className="grant">
                 <span className="grow">

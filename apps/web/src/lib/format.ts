@@ -53,7 +53,7 @@ export const ACTION_LABELS: Record<string, string> = {
   'kb.unshared': 'gỡ chia sẻ kho', 'document.uploaded': 'tải lên', 'document.updated': 'sửa tài liệu',
   'document.deleted': 'xóa tài liệu', 'member.invited': 'mời', 'member.role_changed': 'đổi vai trò thành viên',
   'member.removed': 'gỡ thành viên', 'member.created': 'tạo tài khoản', 'member.password_reset': 'đặt lại mật khẩu',
-  'task.created': 'giao việc', 'task.completed': 'hoàn thành việc',
+  'document.read_requested': 'yêu cầu đọc', 'task.created': 'giao việc', 'task.completed': 'hoàn thành việc',
 };
 
 export function canEdit(role: string): boolean {

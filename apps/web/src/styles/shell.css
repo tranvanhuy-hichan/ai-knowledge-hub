@@ -1,12 +1,13 @@
 /* ---------- App shell: side navigation, white head ---------- */
 .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; gap: 10px; height: 100vh; padding: 12px; overflow-y: auto; background: var(--card); border-right: 1px solid var(--line); }
+.brand-home, .brand-home:hover { color: var(--ink); text-decoration: none; }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 4px; font-family: var(--display); font-size: 19px; font-weight: 700; }
-.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 12px; background: var(--violet); color: #fff; }
 .nav-group { padding: 10px 12px 3px; color: var(--muted); font-size: 12px; font-weight: 600; }
 .nav-item { display: flex; align-items: center; gap: 10px; height: 33px; padding: 0 12px; border-radius: 12px; color: var(--muted); font-size: 14px; font-weight: 600; transition: background 120ms, color 120ms; }
 .nav-item:hover { background: var(--soft); color: var(--ink); text-decoration: none; }
 .nav-item.active { background: var(--violet-soft); color: var(--violet-ink); }
+.nav-count { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
 .app-head { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 16px; background: var(--card); border-bottom: 1px solid var(--line); }
 .app-head .search-input-wrap { width: 280px; }
 .account { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 3px; border: 1px solid var(--line); border-radius: var(--pill); background: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: border-color 120ms; }
@@ -23,7 +24,7 @@
 .crumb { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; white-space: nowrap; font-size: 13px; color: var(--muted); }
 .crumb .trail { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .crumb a { color: inherit; }
-.crumb b { color: var(--ink); }
+.crumb b { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; }
 .back { display: grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .back:disabled { color: var(--line-strong); cursor: default; }
 .mobile-only { display: none; }

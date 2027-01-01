@@ -23,7 +23,7 @@ export default function KnowledgeBasesPage() {
   return (
     <>
       <div className="toolbar">
-        <h1>Kho tri thức</h1>
+        <h1>Kho tài liệu</h1>
         <div className="page-tabs">
           <button type="button" className={shared ? undefined : 'active'} onClick={() => params.setFilter('shared', '')}>Tất cả</button>
           <button type="button" className={shared ? 'active' : undefined} onClick={() => params.setFilter('shared', 'true')}>Được chia sẻ</button>
@@ -31,7 +31,7 @@ export default function KnowledgeBasesPage() {
         <span className="spacer" />
         <div className="search-input-wrap">
           <span className="search-input-icon"><Search size={16} /></span>
-          <input placeholder="Lọc kho..." aria-label="Lọc kho tri thức" defaultValue={keyword} onChange={(e) => params.setFilter('keyword', e.target.value)} />
+          <input placeholder="Lọc kho..." aria-label="Lọc kho tài liệu" defaultValue={keyword} onChange={(e) => params.setFilter('keyword', e.target.value)} />
         </div>
         <button type="button" className="btn primary" onClick={() => setCreating(true)}><Plus size={16} />Tạo kho</button>
       </div>

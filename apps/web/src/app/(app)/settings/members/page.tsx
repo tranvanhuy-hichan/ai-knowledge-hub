@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { AccountModal } from '@/features/accounts/AccountModal';
 import { PasswordModal } from '@/features/accounts/PasswordModal';
 import { PermissionsModal } from '@/features/accounts/PermissionsModal';
+import { MoreMenu } from '@/components/MoreMenu';
 import { ConfirmButton, Loaded, PageTitle, Pagination } from '@/components/ui';
 import { apiGet, apiSend } from '@/lib/api';
 import { useOrg, useSession } from '@/lib/auth';
@@ -53,6 +54,22 @@ export default function AccountsPage() {
                   {data.items.map((member) => {
                     const isSelf = member.userId === user.id;
                     const isFullAccess = member.role !== 'member';
+                    const actions = (menu: boolean) => (
+                      <>
+                        {isFullAccess
+                          ? <span className="tag">Toàn quyền mọi kho</span>
+                          : <button type="button" className={menu ? 'menu-item' : 'btn sm soft'} onClick={() => setDialog({ kind: 'permissions', member })}><Library size={16} />Quyền kho</button>}
+                        <Link className={menu ? 'menu-item' : 'btn sm'} href={`/tasks?assignee=${member.userId}`}><SquareKanban size={16} />Công việc</Link>
+                        {!isSelf && (
+                          <>
+                            <button type="button" className={menu ? 'menu-item' : 'btn sm ghost icon-only'} aria-label="Đặt lại mật khẩu" title="Đặt lại mật khẩu" onClick={() => setDialog({ kind: 'password', member })}>
+                              <KeyRound size={16} />{menu && 'Đặt lại mật khẩu'}
+                            </button>
+                            <ConfirmButton label="Gỡ tài khoản" message={`Gỡ ${member.email}? Người này sẽ không vào được nữa.`} icon={<X size={16} />} iconOnly={!menu} className={menu ? 'menu-item danger' : 'btn sm ghost danger icon-only'} onConfirm={() => change.mutate({ userId: member.userId, role: '' })} />
+                          </>
+                        )}
+                      </>
+                    );
                     return (
                       <tr key={member.userId}>
                         <td><div className="file"><span className={`avatar sm ${avatarClass(member.fullName)}`}>{initials(member.fullName)}</span><div><b>{member.fullName}</b><small>{member.email}</small></div></div></td>
@@ -65,18 +82,8 @@ export default function AccountsPage() {
                         </td>
                         {isAdmin && (
                           <td>
-                            <div className="account-actions">
-                              {isFullAccess
-                                ? <span className="tag">Toàn quyền mọi kho</span>
-                                : <button type="button" className="btn sm soft" onClick={() => setDialog({ kind: 'permissions', member })}><Library size={14} />Quyền kho</button>}
-                              <Link className="btn sm" href={`/tasks?assignee=${member.userId}`}><SquareKanban size={14} />Công việc</Link>
-                              {!isSelf && (
-                                <>
-                                  <button type="button" className="btn sm ghost icon-only" aria-label="Đặt lại mật khẩu" title="Đặt lại mật khẩu" onClick={() => setDialog({ kind: 'password', member })}><KeyRound size={16} /></button>
-                                  <ConfirmButton label="Gỡ tài khoản" message={`Gỡ ${member.email}? Người này sẽ không vào được nữa.`} icon={<X size={16} />} iconOnly className="btn sm ghost danger icon-only" onConfirm={() => change.mutate({ userId: member.userId, role: '' })} />
-                                </>
-                              )}
-                            </div>
+                            <div className="account-actions">{actions(false)}</div>
+                            <MoreMenu>{actions(true)}</MoreMenu>
                           </td>
                         )}
                       </tr>

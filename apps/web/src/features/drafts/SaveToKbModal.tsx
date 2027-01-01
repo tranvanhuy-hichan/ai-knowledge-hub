@@ -25,7 +25,7 @@ export function SaveToKbModal({ title, content, onClose }: { title: string; cont
   }
 
   return (
-    <FormModal title="Lưu vào kho tri thức" submitLabel="Lưu bản Word" onSubmit={save} onClose={onClose}>
+    <FormModal title="Lưu vào kho tài liệu" submitLabel="Lưu bản Word" onSubmit={save} onClose={onClose}>
       <div className="field">
         <label htmlFor="kbId">Chọn kho</label>
         <select className="select" id="kbId" name="kbId">

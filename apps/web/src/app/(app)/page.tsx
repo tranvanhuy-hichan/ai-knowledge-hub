@@ -79,7 +79,7 @@ export default function HomePage() {
         </div>
         <div>
           <section className="panel">
-            <PanelHead title="Kho tri thức" href="/knowledge-bases" />
+            <PanelHead title="Kho tài liệu" href="/knowledge-bases" />
             {basesList.isPending && <ListSkeleton rows={3} />}
             {!basesList.isPending && bases.length === 0 && <Empty text="Chưa có kho nào" />}
             {bases.map((kb) => (

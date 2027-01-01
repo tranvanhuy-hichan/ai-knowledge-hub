@@ -22,6 +22,7 @@ class Document(Identified, Base):
     uploaded_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     updated_at: Mapped[datetime] = mapped_column(default=utc_now, onupdate=utc_now)
     deleted_at: Mapped[datetime | None]
+    wiki_built_at: Mapped[datetime | None]  # empty: the worker still has to make the wiki of this document
 
 
 Index("ix_documents_kb_created", Document.kb_id, Document.created_at.desc(), Document.id)

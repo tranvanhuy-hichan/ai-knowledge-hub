@@ -43,10 +43,16 @@ from knowledgehub.modules.notification.services.notification import Notification
 from knowledgehub.modules.organization.repositories.organization import OrganizationRepository
 from knowledgehub.modules.organization.services.account import AccountService
 from knowledgehub.modules.organization.services.organization import OrganizationService
+from knowledgehub.modules.reading.repositories.reading import ReadingRepository
+from knowledgehub.modules.reading.services.reading import ReadingService
 from knowledgehub.modules.search.repositories.search import SearchRepository
 from knowledgehub.modules.search.services.search import SearchService
 from knowledgehub.modules.task.repositories.task import TaskRepository
 from knowledgehub.modules.task.services.task import TaskService
+from knowledgehub.modules.wiki.repositories.build import WikiBuildRepository
+from knowledgehub.modules.wiki.repositories.wiki import WikiRepository
+from knowledgehub.modules.wiki.services.builder import WikiBuilder
+from knowledgehub.modules.wiki.services.wiki import WikiService
 
 
 @dataclass
@@ -73,6 +79,9 @@ class Container:
     dashboard: DashboardService
     notes: NoteService
     tasks: TaskService
+    wiki: WikiService
+    readings: ReadingService
+    wiki_builder: WikiBuilder
 
 
 def build_container(
@@ -136,6 +145,9 @@ def build_container(
         dashboard=DashboardService(DashboardRepository(session), document_repository, audit, access, organizations),
         notes=NoteService(NoteRepository(session), organizations),
         tasks=TaskService(TaskRepository(session), organizations, notifications, audit, store),
+        readings=ReadingService(ReadingRepository(session), documents, access, notifications, audit),
+        wiki=WikiService(WikiRepository(session), access, organizations),
+        wiki_builder=WikiBuilder(WikiBuildRepository(session), store, DocumentTextExtractor(), model),
     )
 
 

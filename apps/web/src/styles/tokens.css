@@ -27,6 +27,12 @@
   --pink: #b7387a;
   --pink-soft: #fbe4ef;
 
+  --heat-1: #d9d0fb;
+  --heat-2: #b5a5f6;
+  --heat-3: #8a72ef;
+  --heat-4: #5f42e7;
+  --heat-5: #3f27b8;
+
   --danger: var(--red);
   --ok: var(--green);
 

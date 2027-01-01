@@ -3,7 +3,8 @@ import type { HeatCell } from './types';
 const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 // one hue, light to dark
-const STEPS = ['#d9d0fb', '#b5a5f6', '#8a72ef', '#5f42e7', '#3f27b8'];
+// from little to much: towards the accent, away from the background
+const STEPS = ['var(--heat-1)', 'var(--heat-2)', 'var(--heat-3)', 'var(--heat-4)', 'var(--heat-5)'];
 
 export function Heatmap({ cells }: { cells: HeatCell[] }) {
   const values = new Map(cells.map((cell) => [`${cell.weekday}-${cell.hour}`, cell.value]));

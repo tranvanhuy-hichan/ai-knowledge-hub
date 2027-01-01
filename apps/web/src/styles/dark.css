@@ -1,0 +1,71 @@
+/* Dark theme: the tokens again, then the few places that name a light colour of their own.
+   Sheets of paper (the PDF viewer and the editor) stay white, as the printed document is. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121019;
+  --card: #1c1928;
+  --soft: #232031;
+  --ink: #eeecf7;
+  --ink-2: #d5d1e6;
+  --muted: #a29db9;
+  --line: #2f2b41;
+  --line-strong: #443f5c;
+
+  --violet: #7358f2;
+  --violet-hover: #8670f7;
+  --violet-soft: #2d2752;
+  --violet-ink: #c3b6ff;
+  --red: #e5484d;
+  --red-hover: #f16469;
+  --red-soft: #3d1f26;
+  --green: #55d198;
+  --green-soft: #163628;
+  --orange: #f19a6c;
+  --orange-soft: #3b251b;
+  --amber: #e8bd5c;
+  --amber-soft: #382d14;
+  --teal: #5cc8d6;
+  --teal-soft: #153439;
+  --pink: #f08cbd;
+  --pink-soft: #3a1f2e;
+
+  --heat-1: #38306b;
+  --heat-2: #4c3ea0;
+  --heat-3: #6650dc;
+  --heat-4: #8b76f8;
+  --heat-5: #bcadff;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 18px rgb(0 0 0 / 22%);
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 40%);
+  --shadow-pop: 0 18px 44px rgb(0 0 0 / 55%);
+}
+
+[data-theme='dark'] :is(.toolbar .page-tabs, .column, .turn .bubble, .status, .tag, .state-pill, .heat i, .input:disabled, .textarea:disabled, .select:disabled, .file-badge.txt) { background: #282438; }
+[data-theme='dark'] :is(.btn.soft:hover:not(:disabled), .page-tabs button:hover, .ghost-icon:hover, .column.over, .tool[aria-pressed='true'], .skeleton-shimmer) { background: #373160; }
+[data-theme='dark'] .toolbar .page-tabs button.active { background: var(--violet-soft); }
+[data-theme='dark'] .page-tabs button.active { color: #fff; }
+[data-theme='dark'] .toolbar .page-tabs button.active { color: var(--violet-ink); }
+[data-theme='dark'] :is(.btn:disabled, .btn.primary:disabled, .send:disabled) { border-color: #2f2b41; background: #2f2b41; color: #837e99; }
+[data-theme='dark'] :is(.input, .textarea)::placeholder { color: #85809c; }
+[data-theme='dark'] :is(.av-3, .file-badge.img) { color: var(--teal); }
+[data-theme='dark'] .av-6 { color: var(--pink); }
+[data-theme='dark'] :is(.av-7, .file-badge.doc) { background: #1e2a4d; color: #9db8f7; }
+[data-theme='dark'] .file-badge.pdf { background: var(--red-soft); color: #ff9598; }
+[data-theme='dark'] .status.live { color: #ff9598; }
+[data-theme='dark'] .notice.warn { color: var(--amber); }
+[data-theme='dark'] .notice.unread { background: #262141; }
+[data-theme='dark'] :is(.pdf-view, .paper-scroll) { background: #0d0b13; }
+[data-theme='dark'] .graph > svg { background-image: radial-gradient(#2b2740 1px, transparent 1px); }
+[data-theme='dark'] .graph-link { stroke: #4a4468; }
+[data-theme='dark'] .graph-link.lit { stroke: #a895ff; }
+[data-theme='dark'] .graph-node > circle:not(.halo) { stroke: var(--card); }
+[data-theme='dark'] .graph-node text { stroke: var(--card); }
+[data-theme='dark'] .recharts-cartesian-grid line, [data-theme='dark'] .recharts-cartesian-axis-line { stroke: var(--line); }
+[data-theme='dark'] .recharts-cartesian-axis-tick-value { fill: var(--muted); }
+[data-theme='dark'] .recharts-pie-sector path { stroke: var(--card); }
+[data-theme='dark'] .recharts-default-tooltip { border-color: var(--line) !important; background: var(--card) !important; }
+
+/* the three choices in the account menu */
+.theme-choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 4px 4px 6px; padding: 3px; border-radius: 12px; background: var(--soft); }
+.theme-choice button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.theme-choice button[aria-pressed='true'] { background: var(--violet-soft); color: var(--violet-ink); }

@@ -9,6 +9,8 @@ import '@/styles/editor.css';
 import '@/styles/statistics.css';
 import '@/styles/work.css';
 import '@/styles/mobile.css';
+import '@/styles/dark.css';
+import { THEME_SCRIPT } from '@/features/theme/theme';
 import { Providers } from './providers';
 
 const bodyFont = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
@@ -24,7 +26,8 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, maxi
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body><Providers>{children}</Providers></body>
     </html>
   );

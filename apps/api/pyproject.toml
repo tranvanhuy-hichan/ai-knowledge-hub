@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledgehub-api"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi", "uvicorn", "sqlalchemy[asyncio]", "asyncpg", "alembic", "pgvector",
+  "pydantic-settings", "email-validator", "pyjwt", "python-multipart", "httpx",
+  "pypdf", "python-docx", "minio", "google-auth", "requests",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["knowledgehub*"]
+
+[tool.setuptools.package-data]
+knowledgehub = ["prompts/*.md", "migrations/*", "migrations/versions/*"]

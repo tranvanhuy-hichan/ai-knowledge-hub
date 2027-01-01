@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--violet); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+h1 { font-size: 28px; }
+h2 { font-size: 18px; }
+h3 { font-size: 15px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.row { display: flex; align-items: center; gap: 8px; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon { flex: 0 0 auto; }
+
+.page-fade-in { animation: page-in 160ms ease-out; }
+@keyframes page-in { from { opacity: 0; } }
+
+.skeleton-shimmer { background: #e4dff3; border-radius: 6px; animation: skeleton 1.2s ease-in-out infinite; }
+.skeleton-card { pointer-events: none; }
+@keyframes skeleton { 50% { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* the outline of a page that is still on its way */
+.page-skeleton { display: flex; flex-direction: column; gap: 12px; }
+.page-skeleton .skeleton-shimmer { display: block; }
+.skeleton-toolbar { display: flex; justify-content: space-between; gap: 12px; }
+.skeleton-toolbar span { width: 220px; height: 34px; }
+.skeleton-toolbar span:last-child { width: 120px; }
+.skeleton-grid { display: grid; gap: 10px; }
+.skeleton-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skeleton-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skeleton-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .skeleton-grid.two, .skeleton-grid.three { grid-template-columns: minmax(0, 1fr); }
+  .skeleton-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skeleton-toolbar span { width: 55%; }
+  .skeleton-toolbar span:last-child { width: 35%; }
+}

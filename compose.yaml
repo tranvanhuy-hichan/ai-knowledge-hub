@@ -1,0 +1,53 @@
+name: knowledgehub
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: knowledgehub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run make setup}
+      POSTGRES_DB: knowledgehub
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [db-data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD, pg_isready, -U, knowledgehub]
+      interval: 3s
+      retries: 20
+
+  # The whole application (make up). API and worker use the host network so that they reach Ollama,
+  # which only listens on 127.0.0.1. Linux only.
+  api: &backend
+    profiles: [app]
+    image: knowledgehub/api:local
+    build: {context: ., dockerfile: infra/docker/api.Dockerfile}
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    volumes: [files:/srv/.local/files]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  worker:
+    <<: *backend
+    command: [python, -m, knowledgehub.app.worker]
+
+  migrate:
+    profiles: [app]
+    image: knowledgehub/api:local
+    build: {context: ., dockerfile: infra/docker/api.Dockerfile}
+    network_mode: host
+    env_file: .env
+    command: [alembic, upgrade, head]
+    depends_on:
+      db: {condition: service_healthy}
+
+  web:
+    profiles: [app]
+    build: {context: ., dockerfile: infra/docker/web.Dockerfile}
+    restart: unless-stopped
+    ports: ["127.0.0.1:3100:3100"]
+
+volumes:
+  db-data:
+  files:

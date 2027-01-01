@@ -1,0 +1,36 @@
+/* ---------- Statistics ---------- */
+.dashboard { display: flex; flex-direction: column; gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
+.tile-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.tile strong { font-family: var(--display); font-size: 24px; line-height: 1.25; }
+.tile small { display: flex; align-items: center; gap: 4px; min-height: 18px; color: var(--muted); font-size: 12px; }
+.tile small.up { color: var(--green); }
+.tile small.down { color: var(--red); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dashboard .panel-head { min-height: 44px; padding: 6px 16px; }
+.chart { height: 220px; padding: 8px 4px 8px 8px; }
+.donut { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 16px; }
+.donut-ring { position: relative; flex: 0 0 130px; height: 130px; margin: 0 auto; }
+.donut-ring > b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 22px; pointer-events: none; }
+.legend { flex: 1 1 140px; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 38px; align-items: center; gap: 8px; padding: 3px 0; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.legend small { color: var(--muted); text-align: right; }
+.heat-scroll { overflow-x: auto; padding: 10px 16px 14px; }
+.heat { display: grid; grid-template-columns: 28px repeat(24, minmax(0, 1fr)); gap: 3px; min-width: 520px; }
+.heat-row { display: contents; }
+.heat small { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.heat i { height: 18px; border-radius: 4px; background: #f1eff8; }
+.heat-key { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: 12px; }
+.heat-key i { width: 11px; height: 11px; border-radius: 3px; }
+
+@media (max-width: 1150px) {
+  .tiles, .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+}

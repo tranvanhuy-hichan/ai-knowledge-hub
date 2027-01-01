@@ -6,7 +6,7 @@ trên máy của đơn vị.
 
 > **Mã nguồn công khai để tham khảo, không được dùng cho mục đích thương mại.** Xem [Giấy phép](#giấy-phép).
 
-![Tổng quan](docs/images/01-tong-quan.webp)
+![Knowledge Hub trên máy tính và điện thoại](docs/images/00-thumbnail.webp)
 
 ## Tính năng
 
@@ -14,7 +14,7 @@ trên máy của đơn vị.
 - Kho tài liệu có màu và quyền truy cập riêng (riêng tư, cả đơn vị, mời từng người).
 - Tải lên nhiều tệp hoặc cả thư mục một lần.
 - Đọc PDF, DOCX, XLSX, PPTX, TXT, MD; PDF scan được nhận chữ bằng OCR (tiếng Việt và tiếng Anh).
-- Xem file gốc, tóm tắt, hỏi riêng một tài liệu, so sánh hai tài liệu.
+- Đọc file gốc ngay trong trang (PDF.js: phóng to, bôi đen, sao chép), tóm tắt, hỏi riêng một tài liệu, so sánh hai tài liệu.
 - **Kho tri thức tự tạo (kiểu wiki):** AI nhận ra người, tổ chức, địa danh trong tài liệu và lập trang cho từng tên, gom các đoạn trích từ
   mọi tài liệu nhắc tới; tên đã có trang hiện thành liên kết. Ai chỉ thấy nội dung từ tài liệu mình được đọc.
 - Sơ đồ liên kết giữa người, tổ chức, địa danh, dự án được nhắc trong cùng tài liệu.
@@ -32,6 +32,8 @@ trên máy của đơn vị.
 - Ghi chú có định dạng, ghim, gắn màu; lưu vào kho để trợ lý tra được hoặc tạo công việc từ ghi chú.
 - Thông báo khi được giao việc, có cập nhật hoặc được chia sẻ kho.
 - Xác nhận đã đọc: yêu cầu đọc một văn bản kèm hạn, theo dõi ai đã đọc và chưa đọc, gửi nhắc; số văn bản chưa đọc hiện cạnh mục Tài liệu.
+- Giao diện sáng, tối hoặc theo máy, chọn trong menu tài khoản.
+- Dùng được trên điện thoại và cài như một ứng dụng (cần HTTPS khi không chạy trên localhost).
 
 **Quản trị**
 - Quản trị viên tạo tài khoản và cấp quyền từng kho (xem, biên tập, quản lý).
@@ -44,15 +46,39 @@ Mỗi bản cài chỉ phục vụ **một đơn vị**: người đăng nhập 
 
 Chụp với dữ liệu mẫu.
 
-| Hỏi đáp có dẫn nguồn | Soạn thảo văn bản |
-|---|---|
-| ![Hỏi đáp](docs/images/02-hoi-dap.webp) | ![Soạn thảo](docs/images/03-soan-thao.webp) |
-| **Công việc** | **Kho tài liệu** |
-| ![Công việc](docs/images/04-cong-viec.webp) | ![Kho tài liệu](docs/images/05-kho-tri-thuc.webp) |
-| **Tài liệu** | **Ghi chú** |
-| ![Tài liệu](docs/images/06-tai-lieu.webp) | ![Ghi chú](docs/images/07-ghi-chu.webp) |
+### Kho tri thức và hỏi đáp
 
-![Thống kê](docs/images/08-thong-ke.webp)
+| **Sơ đồ liên kết** | **Hỏi đáp có dẫn nguồn** |
+|---|---|
+| ![Sơ đồ liên kết](docs/images/01-so-do.webp) | ![Hỏi đáp có dẫn nguồn](docs/images/02-hoi-dap.webp) |
+
+| **Trang tri thức** | **Danh sách tri thức** |
+|---|---|
+| ![Trang tri thức](docs/images/03-tri-thuc.webp) | ![Danh sách tri thức](docs/images/13-wiki.webp) |
+
+### Tài liệu
+
+| **Kho tài liệu** | **Tài liệu** |
+|---|---|
+| ![Kho tài liệu](docs/images/12-kho-tai-lieu.webp) | ![Tài liệu](docs/images/07-tai-lieu.webp) |
+
+| **Đọc PDF** | **Soạn thảo văn bản** |
+|---|---|
+| ![Đọc PDF](docs/images/08-doc-pdf.webp) | ![Soạn thảo văn bản](docs/images/09-soan-thao.webp) |
+
+### Công việc và quản trị
+
+| **Tổng quan** | **Công việc** |
+|---|---|
+| ![Tổng quan](docs/images/04-tong-quan.webp) | ![Công việc](docs/images/05-cong-viec.webp) |
+
+| **Ghi chú** | **Thống kê** |
+|---|---|
+| ![Ghi chú](docs/images/10-ghi-chu.webp) | ![Thống kê](docs/images/11-thong-ke.webp) |
+
+### Trên điện thoại
+
+![Giao diện trên điện thoại](docs/images/06-dien-thoai.webp)
 
 ## Công nghệ
 
@@ -60,7 +86,7 @@ Chụp với dữ liệu mẫu.
 |---|---|
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2 (async), Alembic, JWT, SSE |
 | Dữ liệu | PostgreSQL, pgvector, full-text search; file lưu trên đĩa hoặc MinIO |
-| Giao diện | Next.js 14, React 18, TanStack Query, TipTap, Recharts, dnd-kit, Lucide |
+| Giao diện | Next.js 14, React 18, TanStack Query, TipTap, Recharts, dnd-kit, PDF.js, Lucide |
 | AI | Ollama, llama.cpp, các mô hình Qwen3 0.6B và 4B |
 
 ## Cần có
